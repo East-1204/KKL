@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan KKL - [Nama Kelompok/Lokasi]</title>
+    
+    <style>
+        /* Reset Dasar */
+        body {
+            font-family: 'Poppins', sans-serif; /* Mengganti font untuk tampilan modern */
+            margin: 0;
+            padding: 0;
+            background-color: #f0f2f5; /* Latar belakang lebih terang */
+            color: #333;
+            scroll-behavior: smooth; /* ANIMASI SCROLL HALUS BAWAAN BROWSER */
+        }
+
+        /* Utilitas */
+        .section-padding {
+            padding: 100px 5%; /* Padding lebih besar */
+            text-align: center;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+        .background-light {
+            background-color: #ffffff;
+        }
+        .background-dark {
+            background-color: #3f51b5; /* Warna Utama KKL */
+            color: white;
+        }
+        h2 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            color: #3f51b5;
+        }
+        .background-dark h2 {
+             color: #ffffff;
+        }
+        p.subtitle {
+            font-size: 1.1em;
+            margin-bottom: 50px;
+            color: #555;
+        }
+
+        /* --- Animasi Masuk/Keluar (Fade-in) --- */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-on-scroll {
+            opacity: 0; /* Awalnya sembunyikan */
+        }
+
+        .is-visible {
+            animation: fadeIn 1s ease-out forwards;
+        }
+
+        /* --- NAV BAR --- */
+        .navbar {
+            /* Warna utama: #3f51b5, Opacity: 0.9 */
+            background-color: rgba(63, 81, 181, 0.9);
+            color: white;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000; /* Z-index tinggi agar selalu di atas */
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(5px); /* Efek blur untuk menonjolkan transparansi */
+        }
+
+        .logo {
+            font-size: 1.6em;
+            font-weight: 700;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #FFEB3B;
+        }
+
+        /* --- Header & Slider --- */
+        .header-container {
+            position: relative;
+            overflow: hidden;
+            height: 100vh;
+        }
+        .slider-wrapper { position: relative; height: 100%; }
+        .slider-item {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            color: white; 
+            background-color: #3f51b5; /* Latar belakang default */
+            opacity: 0; transition: opacity 1s ease-in-out; text-align: center; padding: 20px;
+            background-size: cover;
+            background-position: center;
+            box-sizing: border-box;
+        }
+        .slider-item::before { /* Overlay gelap */
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.4); 
+        }
+        .slider-item h1, .slider-item p { z-index: 1; }
+        .slider-item h1 { font-size: 3em; }
+
+        /* Ganti dengan URL gambar KKL Anda */
+        .slide-1 { background-image: url('image/1.JPG'); }
+        .slide-2 { background-image: url('image/2.JPG'); }
+        .slide-3 { background-image: url('image/3.JPG'); }
+
+        .slider-item.active { opacity: 1; }
+        .prev, .next { 
+            position: absolute; top: 50%; transform: translateY(-50%); 
+            background-color: rgba(0, 0, 0, 0.5); color: white; border: none; 
+            padding: 15px; cursor: pointer; z-index: 10; font-size: 18px; 
+            border-radius: 50%; width: 40px; height: 40px; line-height: 10px;
+            transition: background-color 0.3s;
+        }
+        .prev { left: 20px; } .next { right: 20px; }
+        .prev:hover, .next:hover { background-color: rgba(0, 0, 0, 0.8); }
+
+        /* --- SECTION TENTANG KKL (Info Boxes) --- */
+        .info-boxes {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+        .box {
+            background-color: #e8eaf6;
+            padding: 30px;
+            border-radius: 12px;
+            width: 280px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            /* Tambahkan transisi untuk animasi hover */
+            transition: transform 0.4s ease-in-out, box-shadow 0.4s ease-in-out; 
+        }
+
+        /* ANIAMSI HOVER UNTUK INFO BOX */
+        .box:hover {
+            transform: translateY(-10px) scale(1.03); 
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+        }
+
+        .box h3 {
+            color: #3f51b5;
+            margin-bottom: 5px;
+            font-size: 1.8em;
+        }
+        .box p {
+            color: #555;
+        }
+
+        /* --- Card Grid (Anggota Tim & Hasil Kerja) --- */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin: 60px auto;
+        }
+        /* Penyesuaian untuk 8 kartu, 4 kolom di desktop untuk kerapian */
+        .team-grid {
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            max-width: 1200px;
+        }
+        @media (min-width: 1024px) {
+            /* Untuk 8 kartu, 4 kolom akan terlihat rapi */
+            .team-grid {
+                grid-template-columns: repeat(4, 1fr); 
+            }
+        }
+        /* Untuk 8 kartu, 2 kolom pada tablet agar rapi */
+        @media (min-width: 500px) and (max-width: 1023px) {
+            .team-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+
+        .card {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            /* Transisi sudah ada di sini */
+            transition: transform 0.4s ease-in-out, box-shadow 0.4s ease-in-out;
+            text-align: center;
+        }
+
+        /* ANIAMSI HOVER UNTUK CARD (Sudah ada dari kode sebelumnya) */
+        .card:hover {
+            transform: translateY(-10px) scale(1.03); 
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+        }
+
+        .card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Gaya khusus untuk foto tim */
+        .team-grid .card img {
+            border-radius: 50%;
+            width: 180px;
+            height: 180px;
+            object-fit: cover;
+            margin: 30px auto 10px;
+            border: 5px solid #FFEB3B; /* Garis kuning */
+        }
+        .team-grid .card-content {
+            padding-bottom: 30px;
+        }
+
+        .card-content {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .card-content h3 {
+            margin-top: 0;
+            color: #3f51b5;
+        }
+        
+        .card-content p.role {
+            font-weight: 600;
+            color: #555;
+        }
+
+        /* Tombol Kontak */
+        .contact-button {
+            display: inline-block;
+            background-color: #FF9800;
+            color: white;
+            padding: 15px 35px;
+            text-decoration: none;
+            border-radius: 8px;
+            margin-top: 30px;
+            font-weight: bold;
+            font-size: 1.1em;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+        .contact-button:hover {
+            background-color: #F57C00;
+            transform: translateY(-2px);
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: #2c3e50; /* Warna gelap baru */
+            color: white;
+            padding: 40px 5%;
+            text-align: center;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+        footer h4 {
+            color: #FFEB3B;
+            margin-top: 0;
+            border-bottom: 2px solid #FFEB3B;
+            padding-bottom: 10px;
+        }
+        footer p, footer ul {
+            font-size: 0.9em;
+            line-height: 1.6;
+            text-align: left;
+        }
+        footer ul {
+            list-style: none;
+            padding: 0;
+        }
+        footer ul li a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        footer ul li a:hover {
+            color: #FFEB3B;
+        }
+        .footer-copyright {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            margin-top: 20px;
+        }
+
+        /* Media Queries untuk responsivitas */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+            }
+            .nav-links {
+                margin-top: 10px;
+            }
+            .nav-links li {
+                margin: 0 10px;
+            }
+            .section-padding {
+                padding: 60px 3%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">KKL 2025</div>
+        <ul class="nav-links">
+            <li><a href="#home">Beranda</a></li>
+            <li><a href="#tentang">Tentang</a></li>
+            <li><a href="#tim">Anggota</a></li>
+            <li><a href="#hasil">Hasil Kerja</a></li>
+            <li><a href="#kontak">Kontak</a></li>
+        </ul>
+    </nav>
+
+    <header id="home" class="header-container">
+        <div class="slider-wrapper">
+          <div class="slider-item slide-1 active">
+            <h1 class="animate-on-scroll">Kegiatan di Balai Diklat Denpasar</h1>
+            <p class="animate-on-scroll" style="animation-delay: 0.3s;">Pusat pembelajaran untuk pengembangan kompetensi melalui pelatihan interaktif dan diskusi inovatif.</p>
+        </div>
+        
+        <div class="slider-item slide-2">
+            <h1>Kunjungan ke GWK Cultural Park</h1>
+            <p>Menyaksikan pertunjukan Tari Kecak di depan Patung GWK yang megah untuk memperkaya wawasan budaya Bali.</p>
+        </div>
+        
+        <div class="slider-item slide-3">
+            <h1>Anggota Tim KKL 2025</h1>
+            <p>Susunan anggota kelompok Kuliah Kerja Lapangan tahun 2025 yang terdiri dari mahasiswa Informatika.</p>
+        </div>
+            </div>
+            
+            <button class="prev" onclick="changeSlide(-1)">&#10094;</button>
+            <button class="next" onclick="changeSlide(1)">&#10095;</button>
+        </div>
+    </header>
+
+    <main>
+      <section id="tentang" class="section-padding background-light">
+        <h2 class="animate-on-scroll">Tentang Program KKL Kami</h2>
+        <p class="subtitle animate-on-scroll">
+            Kuliah Kerja Lapangan ini menjadi pengalaman berharga bagi kami untuk belajar secara langsung di lapangan, memperluas wawasan, serta mempererat kebersamaan tim.
+        </p>
+        
+        <p class="animate-on-scroll" style="text-align: left; max-width: 900px; margin: 0 auto 50px auto;">
+            Program KKL ini dilaksanakan selama <b>6 hari</b> di Bali dengan rangkaian kegiatan kunjungan ke beberapa lokasi penting, seperti <b>Krisna Oleh-Oleh</b>, <b>Hotel</b>, <b>Balai Diklat Denpasar</b>, <b>Pantai Pandawa</b>, hingga <b>Patung Garuda Wisnu Kencana (GWK)</b>. 
+            Tujuan utama dari kegiatan ini adalah menambah wawasan, memperkuat kerja sama tim, dan merasakan langsung pengalaman di dunia kerja dan budaya lokal. Selain itu, KKL ini juga memberikan pembelajaran berharga tentang disiplin, tanggung jawab, dan kebersamaan.
+        </p>
+        
+        <div class="info-boxes">
+            <div class="box animate-on-scroll">
+                <h3>6 Hari</h3>
+                <p>Durasi Pelaksanaan KKL di Bali</p>
+            </div>
+            <div class="box animate-on-scroll" style="animation-delay: 0.2s;">
+                <h3>5 Lokasi Utama</h3>
+                <p>Kunjungan Belajar & Wisata Edukatif</p>
+            </div>
+            <div class="box animate-on-scroll" style="animation-delay: 0.4s;">
+                <h3>1 Tim Solid</h3>
+                <p>Kebersamaan & Kerja Sama Selama Program</p>
+            </div>
+        </div>
+    </section>    
+
+        <section id="tim" class="section-padding background-dark">
+            <h2 class="animate-on-scroll">Anggota Tim KKL 2025</h2>
+            <p class="subtitle animate-on-scroll" style="color: #ccc;">Ini merupakan anggota kelompok kami, yang berasal dari prgram studi informatika.</p>
+
+            <div class="card-grid team-grid">
+              <div class="card animate-on-scroll">
+                <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_640.png" alt="Fauzun Dwi Saputra">
+                <div class="card-content">
+                    <h3>Fauzun Dwi Saputra</h3>
+                    <p class="role">NPM : 23670082</p>
+                    <p style="font-size: 0.9em;color: black;">Bertanggung jawab dalam editing dan produksi video dokumentasi.</p>
+                </div>
+            </div>
+            
+            <div class="card animate-on-scroll" style="animation-delay: 0.1s;">
+                <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_640.png" alt="M. Fadli Anwar">
+                <div class="card-content">
+                    <h3>M. Fadli Anwar</h3>
+                    <p class="role">NPM : 23670162</p>
+                    <p style="font-size: 0.9em;color: black;">Menyusun dan menulis laporan perkembangan proyek secara berkala.</p>
+                </div>
+            </div>
+            
+            <div class="card animate-on-scroll" style="animation-delay: 0.2s;">
+                <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_640.png" alt="Al Fath Maulana Kahfi">
+                <div class="card-content">
+                    <h3>Al Fath Maulana Kahfi</h3>
+                    <p class="role">NPM : 23670081</p>
+                    <p style="font-size: 0.9em;color: black;">Membuat dokumentasi teknis dan laporan implementasi sistem.</p>
+                </div>
+            </div>
+            
+            <div class="card animate-on-scroll" style="animation-delay: 0.3s;">
+                <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_640.png" alt="Mochamad Zidan Faizal">
+                <div class="card-content">
+                    <h3>Mochamad Zidan Faizal</h3>
+                    <p class="role">NPM : 23670089</p>
+                    <p style="font-size: 0.9em;color: black;">Membuat dan menyunting konten video.</p>
+                </div>
+            </div>
+            
+            <div class="card animate-on-scroll" style="animation-delay: 0.4s;">
+                <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_640.png" alt="Roy Yogi Saputra">
+                <div class="card-content">
+                    <h3>Roy Yogi Saputra</h3>
+                    <p class="role">NPM : 23670085</p>
+                    <p style="font-size: 0.9em;color: black;">Mengembangkan frontend dan desain antarmuka website.</p>
+                </div>
+            </div>
+            
+            <div class="card animate-on-scroll" style="animation-delay: 0.5s;">
+                <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_640.png" alt="Dani Aminudin">
+                <div class="card-content">
+                    <h3>Dani Aminudin</h3>
+                    <p class="role">NPM : 23670172</p>
+                    <p style="font-size: 0.9em;color: black;">Menyusun laporan analisis masalah pada proyek.</p>
+                </div>
+            </div>
+            
+            <div class="card animate-on-scroll" style="animation-delay: 0.6s;">
+                <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_640.png" alt="Syuhada Ulinuhu">
+                <div class="card-content">
+                    <h3>Syuhada Ulinuhu</h3>
+                    <p class="role">NPM : 23670076</p>
+                    <p style="font-size: 0.9em;color: black;">Mengembangkan frontend dan layout website proyek.</p>
+                </div>
+            </div>
+            
+            <div class="card animate-on-scroll" style="animation-delay: 0.7s;">
+                <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_640.png" alt="Muhamad Miftakhul Khoir">
+                <div class="card-content">
+                    <h3>M. Miftahul Khoir</h3>
+                    <p class="role">NPM : 23670168</p>
+                    <p style="font-size: 0.9em;color: black;">Mengembangkan frontend dan interaksi pengguna website.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="hasil" class="section-padding background-light">
+          <h2 class="animate-on-scroll">Dokumentasi dan Hasil Kerja KKL</h2>
+          <p class="subtitle animate-on-scroll">
+              Dokumentasi kegiatan selama KKL di Bali yang berlangsung selama 6 hari.
+          </p>
+          
+          <div class="card-grid result-grid">
+              <div class="card animate-on-scroll">
+                  <img src="image/bedugul.JPG" alt="Kunjungan ke Bedugul">
+                  <div class="card-content">
+                      <h3>Kunjungan ke Bedugul</h3>
+                      <p>Suasana kebersamaan mahasiswa saat menikmati keindahan alam Bedugul sekaligus memperkuat solidaritas dan kerja sama kelompok.</p>
+                      <p class="role" style="text-align: right;">*Dokumentasi Lapangan*</p>
+                  </div>
+              </div>
+          
+              <div class="card animate-on-scroll" style="animation-delay: 0.1s;">
+                  <img src="image/makan.JPG" alt="Makan Bersama">
+                  <div class="card-content">
+                      <h3>Momen Makan Bersama</h3>
+                      <p>Menjadi wadah keakraban antar mahasiswa, momen ini mempererat silaturahmi dan kebersamaan setelah kegiatan padat sehari penuh.</p>
+                      <p class="role" style="text-align: right;">*Kebersamaan*</p>
+                  </div>
+              </div>
+              
+              <div class="card animate-on-scroll" style="animation-delay: 0.2s;">
+                  <img src="image/seminar.JPG" alt="Kegiatan Seminar">
+                  <div class="card-content">
+                      <h3>Seminar & Edukasi</h3>
+                      <p>Kegiatan seminar di Balai Diklat Denpasar yang memberikan wawasan baru, pengalaman akademis, serta praktik nyata di lapangan.</p>
+                      <p class="role" style="text-align: right;">*Pembelajaran Utama*</p>
+                  </div>
+              </div>
+          </div>          
+        </section>
+        
+        <section id="kontak" class="section-padding background-dark">
+            <h2 class="animate-on-scroll">Tertarik dengan Laporan Kami?</h2>
+            <p class="subtitle animate-on-scroll" style="color: #ccc;">Kami siap berbagi pengalaman dan hasil kegiatan KKL di Bali secara lebih mendalam. Untuk informasi lebih lanjut, silakan hubungi koordinator tim kami.</p>
+            <a href="mailto:email@contoh.com" class="contact-button animate-on-scroll" style="animation-delay: 0.4s;">Hubungi Tim KKL</a>
+        </section>
+    </main>
+
+    <footer>
+      <div>
+          <h4>Informasi Kontak Tim</h4>
+          <p>Koordinator: Fauzun Dwi Saputra</p>
+          <p>Email Resmi: kkl.informatika2025@upgris.ac.id</p>
+          <p>Nomor Telepon: +62 812-3456-7890</p>
+      </div>
+      <div>
+          <h4>Navigasi Cepat</h4>
+          <ul>
+              <li><a href="#home">Beranda</a></li>
+              <li><a href="#tentang">Tentang KKL</a></li>
+              <li><a href="#tim">Anggota Tim</a></li>
+              <li><a href="#hasil">Dokumentasi</a></li>
+              <li><a href="#kontak">Kontak</a></li>
+          </ul>
+      </div>
+      <div>
+          <h4>Detail Lokasi & Pembimbing</h4>
+          <p>Instansi Mitra: Balai Diklat Denpasar</p>
+          <p>Alamat Kantor: Jl. Hayam Wuruk No.122, Denpasar, Bali</p>
+          <p>Dibimbing oleh: Dosen Pembimbing Teknik Informatika & Staf Mitra Balai Diklat</p>
+      </div>
+      <div>
+          <h4>Tujuan KKL</h4>
+          <p>Meningkatkan wawasan akademik melalui pengalaman langsung di lapangan, mempererat kerja sama tim, dan menumbuhkan semangat kebersamaan.</p>
+          <p>Fokus Utama: Pembelajaran, Dokumentasi, dan Pengembangan Soft Skill</p>
+      </div>
+      <div class="footer-copyright">
+          &copy; 2025 Kuliah Kerja Lapangan Informatika – Bali. Seluruh Hak Cipta Dilindungi.
+      </div>
+  </footer>  
+
+    <script>
+        // --- Fungsi Slider/Carousel ---
+        let slideIndex = 1;
+        showSlides(slideIndex);
+
+        function changeSlide(n) {
+            showSlides(slideIndex += n);
+        }
+
+        function showSlides(n) {
+            let slides = document.getElementsByClassName("slider-item");
+            if (n > slides.length) {slideIndex = 1}
+            if (n < 1) {slideIndex = slides.length}
+            
+            for (let i = 0; i < slides.length; i++) {
+                slides[i].classList.remove('active');
+            }
+            slides[slideIndex-1].classList.add('active');
+        }
+
+        // --- Fungsi Animasi Masuk Saat Scroll (Fade-in) ---
+
+        // Observer untuk mendeteksi kapan elemen terlihat
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                // Jika elemen terlihat di viewport
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible'); // Terapkan kelas CSS untuk animasi
+                    observer.unobserve(entry.target); // Hentikan pengamatan setelah animasi
+                }
+            });
+        }, {
+            threshold: 0.1 // Mulai animasi saat 10% elemen terlihat
+        });
+
+        // Pilih semua elemen yang ingin dianimasikan
+        document.querySelectorAll('.animate-on-scroll, .box, .card, .contact-button').forEach(element => {
+            // Hanya aktifkan observer jika elemen belum memiliki is-visible (misal, elemen di slide 1 sudah diaktifkan di CSS)
+            if (!element.classList.contains('active')) {
+                observer.observe(element);
+            }
+        });
+
+        // --- Fungsi Scroll Halus untuk Navbar (Alternatif untuk browser lama, modern browser pakai CSS: scroll-behavior: smooth;) ---
+        document.querySelectorAll('.nav-links a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                // Mengatasi scroll-behavior: smooth; untuk memastikan transisi halus jika diaktifkan di CSS body
+                const targetId = this.getAttribute('href').substring(1);
+                const targetElement = document.getElementById(targetId);
+                if (targetElement) {
+                    e.preventDefault();
+                    window.scrollTo({
+                        top: targetElement.offsetTop - document.querySelector('.navbar').offsetHeight, // Mengurangi tinggi navbar agar konten tidak tertutup
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
